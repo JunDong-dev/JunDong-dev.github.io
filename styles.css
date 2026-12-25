@@ -706,6 +706,38 @@ html[data-version="fancy"] .content-shell {
   text-align: center;
 }
 
+/* Minimal News List */
+#news .section-head {
+  margin-bottom: 12px;
+}
+
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.news-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: var(--body-copy);
+}
+
+.news-date {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
 /* Filter Bar */
 .filter-bar {
   display: flex;
