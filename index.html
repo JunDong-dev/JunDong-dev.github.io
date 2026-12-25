@@ -8,7 +8,7 @@
     name="description"
     content="Academic homepage of Jun Dong — Master's student at Tsinghua University researching 3D motion."
   />
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
 </head>
 <body id="top">
   <div class="page-backdrop" aria-hidden="true"></div>
@@ -26,7 +26,6 @@
 
     <nav class="nav-links" aria-label="Sections">
       <a href="#intro" class="active">Intro</a>
-      <a href="#updates">Updates</a>
       <a href="#research">Research</a>
       <a href="#experience">Experience</a>
       <a href="#awards">Awards</a>
@@ -159,28 +158,6 @@
           </figure>
         </div>
       </div>
-    </section>
-
-    <!-- UPDATES -->
-    <section id="updates" class="section panel reveal">
-      <div class="section-head">
-        <h2 class="section-kicker">Updates</h2>
-      </div>
-
-      <ul class="updates-list">
-        <li class="update-row">
-          <span class="update-tag">[Upcoming]</span>
-          <span><strong>TokCap-Next</strong> is coming soon &mdash; multi-shot world-grounded 3D human motion capture across camera cuts.</span>
-        </li>
-        <li class="update-row">
-          <span class="update-tag">[Upcoming]</span>
-          <span><strong>ChatBeing</strong> is coming soon &mdash; full-duplex spoken dialogue and expressive 3D motion generation.</span>
-        </li>
-        <li class="update-row">
-          <span class="update-tag">[Upcoming]</span>
-          <span><strong>UniStreamX</strong> is coming soon &mdash; unified streaming human motion generation with real-time switching across text, music, and speech.</span>
-        </li>
-      </ul>
     </section>
 
     <!-- RESEARCH -->
@@ -619,7 +596,7 @@
             <h3>Tsinghua University</h3>
             <p class="exp-role">M.Eng. in Electronic Information (AI)</p>
           </div>
-          <span class="exp-date">Jun 2026 &ndash; Present</span>
+          <span class="exp-date">Sep 2026 &ndash; Present</span>
         </article>
 
         <article class="experience-card">
@@ -731,6 +708,21 @@
     <button id="lightbox-next" class="lightbox-btn lightbox-next" type="button" aria-label="Next photo">&#10095;</button>
   </div>
 
-  <script src="./main.js?v=12"></script>
+  <!-- 5-Minute Stay Easter Egg -->
+  <div id="easter-egg" class="easter-egg" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="easter-egg-title">
+    <div class="easter-egg-card">
+      <button id="easter-egg-close" class="easter-egg-close" type="button" aria-label="Close message">&times;</button>
+      <h2 id="easter-egg-title" class="easter-egg-title">Thank You for Your Attention!</h2>
+      <p class="easter-egg-text">
+        You&rsquo;ve spent 5 minutes exploring my homepage &mdash; truly grateful for your time, curiosity, and interest in my work.
+      </p>
+      <div class="easter-egg-actions">
+        <button id="easter-egg-replay" class="pill-btn easter-egg-primary" type="button">More Fireworks &#10024;</button>
+        <button id="easter-egg-dismiss" class="pill-btn" type="button">Continue Browsing</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./main.js?v=13"></script>
 </body>
 </html>

@@ -1120,10 +1120,12 @@
   }
 
   /* =====================================================================
-     Mouse-Click Fireworks Bloom Effect (Zero idle CPU, theme-aware)
+     Mouse-Click Fireworks & 5-Minute Stay Celebration Easter Egg
      ===================================================================== */
   const fwCanvas = document.getElementById("click-fireworks");
   const fwCtx = fwCanvas ? fwCanvas.getContext("2d") : null;
+  let triggerCelebrationFireworks = () => {};
+
   if (fwCanvas && fwCtx && !prefersReduced) {
     let fwW = 0;
     let fwH = 0;
@@ -1132,7 +1134,7 @@
     const sparks = [];
     const rings = [];
 
-    const fwPalette = ["#fde68a", "#fbbf24", "#fb7185", "#38bdf8", "#c084fc", "#f59e0b"];
+    const fwPalette = ["#fde68a", "#fbbf24", "#fb7185", "#38bdf8", "#c084fc", "#f59e0b", "#6ee7b7"];
 
     function resizeFw() {
       fwDpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1145,17 +1147,26 @@
     resizeFw();
     window.addEventListener("resize", resizeFw);
 
-    function spawnFirework(x, y) {
+    function spawnFirework(x, y, grand = false) {
       const primary = fwPalette[Math.floor(Math.random() * fwPalette.length)];
       const secondary = fwPalette[(Math.floor(Math.random() * (fwPalette.length - 1)) + 1) % fwPalette.length];
 
-      rings.push({ x, y, r: 3, maxR: 44 + Math.random() * 14, alpha: 0.7, color: primary });
+      rings.push({
+        x,
+        y,
+        r: 4,
+        maxR: (grand ? 74 : 44) + Math.random() * (grand ? 28 : 14),
+        alpha: grand ? 0.85 : 0.7,
+        color: primary,
+      });
 
       // Outer chrysanthemum burst
-      const outerCount = 30;
+      const outerCount = grand ? 48 : 30;
+      const baseSpeed = grand ? 3.1 : 2.2;
+      const spreadSpeed = grand ? 4.4 : 3.1;
       for (let i = 0; i < outerCount; i++) {
-        const angle = (Math.PI * 2 * i) / outerCount + (Math.random() - 0.5) * 0.2;
-        const speed = 2.2 + Math.random() * 3.1;
+        const angle = (Math.PI * 2 * i) / outerCount + (Math.random() - 0.5) * 0.18;
+        const speed = baseSpeed + Math.random() * spreadSpeed;
         sparks.push({
           x,
           y,
@@ -1164,18 +1175,18 @@
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           life: 1.0,
-          decay: 0.015 + Math.random() * 0.011,
-          size: 1.9 + Math.random() * 1.6,
+          decay: (grand ? 0.011 : 0.015) + Math.random() * 0.01,
+          size: (grand ? 2.3 : 1.9) + Math.random() * 1.6,
           color: i % 3 === 0 ? secondary : primary,
           twinkle: Math.random() * Math.PI * 2,
         });
       }
 
       // Inner delicate shimmer ring
-      const innerCount = 14;
+      const innerCount = grand ? 20 : 14;
       for (let i = 0; i < innerCount; i++) {
         const angle = (Math.PI * 2 * i) / innerCount + Math.random() * 0.26;
-        const speed = 0.95 + Math.random() * 1.45;
+        const speed = (grand ? 1.3 : 0.95) + Math.random() * (grand ? 2.0 : 1.45);
         sparks.push({
           x,
           y,
@@ -1184,8 +1195,8 @@
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           life: 1.0,
-          decay: 0.022 + Math.random() * 0.011,
-          size: 1.4 + Math.random() * 1.0,
+          decay: (grand ? 0.016 : 0.022) + Math.random() * 0.01,
+          size: (grand ? 1.7 : 1.4) + Math.random() * 1.1,
           color: "#fffbeb",
           twinkle: Math.random() * Math.PI * 2,
         });
@@ -1203,8 +1214,8 @@
 
       for (let i = rings.length - 1; i >= 0; i--) {
         const ring = rings[i];
-        ring.r += (ring.maxR - ring.r) * 0.18;
-        ring.alpha -= 0.032;
+        ring.r += (ring.maxR - ring.r) * 0.16;
+        ring.alpha -= 0.028;
         if (ring.alpha <= 0) {
           rings.splice(i, 1);
           continue;
@@ -1213,7 +1224,7 @@
         fwCtx.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2);
         fwCtx.strokeStyle = ring.color;
         fwCtx.globalAlpha = ring.alpha * 0.45;
-        fwCtx.lineWidth = 1.4;
+        fwCtx.lineWidth = 1.5;
         fwCtx.stroke();
       }
 
@@ -1221,8 +1232,8 @@
         const s = sparks[i];
         s.px = s.x;
         s.py = s.y;
-        s.vx *= 0.945;
-        s.vy = s.vy * 0.945 + 0.055;
+        s.vx *= 0.948;
+        s.vy = s.vy * 0.948 + 0.055;
         s.x += s.vx;
         s.y += s.vy;
         s.life -= s.decay;
@@ -1241,7 +1252,7 @@
         fwCtx.moveTo(s.px, s.py);
         fwCtx.lineTo(s.x, s.y);
         fwCtx.strokeStyle = s.color;
-        fwCtx.globalAlpha = alpha * 0.68;
+        fwCtx.globalAlpha = alpha * 0.72;
         fwCtx.lineWidth = s.size * 0.85;
         fwCtx.lineCap = "round";
         fwCtx.stroke();
@@ -1264,9 +1275,119 @@
       }
     }
 
+    // Choreographed multi-wave celebratory firework show framing the viewport
+    triggerCelebrationFireworks = function () {
+      const shots = [
+        { delay: 0, x: 0.22, y: 0.28 },
+        { delay: 160, x: 0.78, y: 0.26 },
+        { delay: 360, x: 0.50, y: 0.18 },
+        { delay: 620, x: 0.16, y: 0.52 },
+        { delay: 780, x: 0.84, y: 0.50 },
+        { delay: 1050, x: 0.32, y: 0.22 },
+        { delay: 1220, x: 0.68, y: 0.24 },
+        { delay: 1520, x: 0.20, y: 0.36 },
+        { delay: 1700, x: 0.80, y: 0.34 },
+        { delay: 2020, x: 0.42, y: 0.17 },
+        { delay: 2200, x: 0.58, y: 0.19 },
+        { delay: 2560, x: 0.18, y: 0.64 },
+        { delay: 2740, x: 0.82, y: 0.62 },
+        { delay: 3120, x: 0.30, y: 0.26 },
+        { delay: 3320, x: 0.70, y: 0.26 },
+        { delay: 3680, x: 0.50, y: 0.22 },
+      ];
+      shots.forEach((shot) => {
+        window.setTimeout(() => {
+          const jitterX = (Math.random() - 0.5) * 0.05;
+          const jitterY = (Math.random() - 0.5) * 0.04;
+          spawnFirework(
+            Math.max(48, Math.min(fwW - 48, (shot.x + jitterX) * fwW)),
+            Math.max(48, Math.min(fwH - 48, (shot.y + jitterY) * fwH)),
+            true
+          );
+        }, shot.delay);
+      });
+    };
+
     document.addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;
-      spawnFirework(e.clientX, e.clientY);
+      spawnFirework(e.clientX, e.clientY, false);
     });
+  }
+
+  /* ---- 5-Minute Active Stay Easter Egg Controller ---- */
+  const easterEggEl = document.getElementById("easter-egg");
+  const easterEggClose = document.getElementById("easter-egg-close");
+  const easterEggDismiss = document.getElementById("easter-egg-dismiss");
+  const easterEggReplay = document.getElementById("easter-egg-replay");
+
+  if (easterEggEl) {
+    const params = new URLSearchParams(window.location.search);
+    const previewMode = params.get("easter") === "1" || params.get("easter") === "test";
+    const STAY_TARGET_MS = previewMode ? 1200 : 5 * 60 * 1000;
+
+    let elapsedActiveMs = 0;
+    let activeSince = document.hidden ? null : performance.now();
+    let easterTimerId = null;
+    let easterTriggered = false;
+
+    function openEasterEgg() {
+      if (easterTriggered) return;
+      easterTriggered = true;
+      if (easterTimerId !== null) {
+        window.clearTimeout(easterTimerId);
+        easterTimerId = null;
+      }
+      easterEggEl.classList.add("is-open");
+      easterEggEl.setAttribute("aria-hidden", "false");
+      triggerCelebrationFireworks();
+    }
+
+    function closeEasterEgg() {
+      easterEggEl.classList.remove("is-open");
+      easterEggEl.setAttribute("aria-hidden", "true");
+    }
+
+    function scheduleEasterTimer() {
+      if (easterTriggered || document.hidden) return;
+      if (easterTimerId !== null) window.clearTimeout(easterTimerId);
+      const remaining = Math.max(0, STAY_TARGET_MS - elapsedActiveMs);
+      activeSince = performance.now();
+      easterTimerId = window.setTimeout(openEasterEgg, remaining);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (easterTriggered) return;
+      if (document.hidden) {
+        if (activeSince !== null) {
+          elapsedActiveMs += performance.now() - activeSince;
+          activeSince = null;
+        }
+        if (easterTimerId !== null) {
+          window.clearTimeout(easterTimerId);
+          easterTimerId = null;
+        }
+      } else {
+        scheduleEasterTimer();
+      }
+    });
+
+    if (easterEggClose) easterEggClose.addEventListener("click", closeEasterEgg);
+    if (easterEggDismiss) easterEggDismiss.addEventListener("click", closeEasterEgg);
+    if (easterEggReplay) {
+      easterEggReplay.addEventListener("click", (e) => {
+        e.stopPropagation();
+        triggerCelebrationFireworks();
+      });
+    }
+    easterEggEl.addEventListener("click", (e) => {
+      if (e.target === easterEggEl) closeEasterEgg();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && easterEggEl.classList.contains("is-open")) {
+        closeEasterEgg();
+      }
+    });
+
+    scheduleEasterTimer();
   }
 })();
