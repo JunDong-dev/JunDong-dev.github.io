@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en" data-version="fancy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jun Dong | Academic Homepage</title>
+  <meta
+    name="description"
+    content="Academic homepage of Jun Dong — Master's student at Tsinghua University researching 3D motion."
+  />
+  <link rel="stylesheet" href="./styles.css?v=6" />
+</head>
+<body id="top">
+  <div class="page-backdrop" aria-hidden="true"></div>
+  <div class="page-noise" aria-hidden="true"></div>
+  <canvas id="click-fireworks" aria-hidden="true"></canvas>
+
+  <!-- Floating Pill Navigation -->
+  <header class="site-nav" aria-label="Primary navigation">
+    <a class="brand" href="#top" aria-label="Jun Dong homepage">
+      <svg class="brand-wordmark" viewBox="0 0 185 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+        <text x="2" y="24">Jun&rsquo;s homepage</text>
+        <path d="M4 30 C44 27, 108 32, 168 27" stroke-width="1.8" stroke-linecap="round" opacity="0.72" />
+      </svg>
+    </a>
+
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#intro" class="active">Intro</a>
+      <a href="#updates">Updates</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#awards">Awards</a>
+      <a href="#misc">Gallery</a>
+    </nav>
+  </header>
+
+  <!-- Fancy Version Hero: Minimal "Hi! I'm Jun" + 3D Falling Sand Photo Waterfall -->
+  <section class="hero-shell" aria-label="Interactive 3D sand hero">
+    <div class="hero-sticky">
+      <div class="hero-aurora" aria-hidden="true"></div>
+      <canvas id="hero-ambient" aria-hidden="true"></canvas>
+      <canvas id="scene-canvas" aria-hidden="true"></canvas>
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="hero-greeting">Hi! I&rsquo;m</p>
+          <h1 class="hero-title" aria-label="Jun">
+            <svg class="hero-wordmark" viewBox="0 0 220 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+              <!-- Calligraphic brush strokes spelling "Jun" -->
+              <path
+                d="M16 18 C34 15, 58 14, 78 13 M52 15 C48 44, 46 66, 36 78 C29 86, 17 86, 12 78 C9 73, 12 66, 19 64"
+                stroke="currentColor"
+                stroke-width="6.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M78 44 C73 59, 71 72, 79 77 C86 81, 98 71, 108 56 C109 53, 111 49, 112 45 C109 59, 107 71, 113 76 C117 79, 123 76, 128 69"
+                stroke="currentColor"
+                stroke-width="6.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M137 46 C135 58, 133 69, 132 77 M136 59 C145 46, 158 41, 166 46 C173 50, 169 65, 172 74 C174 80, 183 80, 193 71"
+                stroke="currentColor"
+                stroke-width="6.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </h1>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">
+        <span>Scroll</span>
+        <span class="scroll-line"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Shell -->
+  <main class="content-shell">
+    <!-- INTRO -->
+    <section id="intro" class="section panel">
+      <div class="profile-grid">
+        <div class="profile-copy">
+          <div class="profile-heading">
+            <h1>Jun Dong</h1>
+            <p class="profile-meta">M.Eng. Student &middot; Tsinghua University</p>
+            <p class="profile-email">dongj26 [at] mails.tsinghua.edu.cn</p>
+          </div>
+
+          <div class="signature-banner">
+            <blockquote>&ldquo;Grateful for everyone and everything that has shaped who I am.&rdquo;</blockquote>
+          </div>
+
+          <div class="profile-bio">
+            <p>
+              I am a Master&rsquo;s student in Electronic Information (Artificial Intelligence) at
+              <strong>Tsinghua Shenzhen International Graduate School (SIGS)</strong>, where I am fortunate to be advised by Prof.
+              <a href="https://scholar.google.com/citations?user=Xrh1OIUAAAAJ&amp;hl=zh-CN&amp;oi=sra" target="_blank" rel="noopener noreferrer">Xiu Li</a>
+              and mentored by
+              <a href="https://scholar.google.com/citations?user=h1PooycAAAAJ&amp;hl=zh-CN&amp;oi=sra" target="_blank" rel="noopener noreferrer">Ronghui Li</a>
+              at the
+              <a href="https://thusigsiclab.github.io/thu.github.io/" target="_blank" rel="noopener noreferrer">Intelligent Computing Lab (THUSIGSICLAB)</a>.
+              My current research centers on <strong>3D motion</strong>.
+            </p>
+            <p>
+              I earned my B.Eng. in Internet of Things Engineering from <strong>South China Normal University (SCNU)</strong> in June 2026. During my undergraduate studies, I was a member of the <strong>Robotics and IntelliSense Innovation Lab (RI-LAB)</strong>, advised by Prof.
+              <a href="https://scholar.google.com/citations?user=3Pcn53kAAAAJ&amp;hl=zh-CN&amp;oi=sra" target="_blank" rel="noopener noreferrer">Xiaoyu Tang</a>.
+            </p>
+          </div>
+
+          <div class="profile-links">
+            <a class="pill-btn" href="mailto:dongj26@mails.tsinghua.edu.cn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              Email
+            </a>
+            <a class="pill-btn" href="https://scholar.google.com/citations?user=bo8PC2oAAAAJ&amp;hl=zh-CN&amp;oi=sra" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
+              </svg>
+              Google Scholar
+            </a>
+            <a class="pill-btn" href="https://github.com/JunDong-dev?tab=repositories" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <aside class="profile-side">
+          <div class="portrait-frame">
+            <img src="./assets/profile.jpg" alt="Portrait of Jun Dong" />
+          </div>
+        </aside>
+      </div>
+
+      <div class="lab-groups-wrap" aria-label="Research group photos">
+        <div class="lab-groups-grid">
+          <figure class="group-photo-card" tabindex="0" data-caption="Prof. Xiu Li&rsquo;s Lab &middot; THUSIGSICLAB">
+            <div class="group-photo-frame">
+              <img src="./assets/groups/thu-iclab.jpg" alt="Group photo of Prof. Xiu Li's Lab (THUSIGSICLAB)" loading="lazy" />
+            </div>
+            <figcaption class="art-caption">Prof. Xiu Li&rsquo;s Lab &middot; THUSIGSICLAB</figcaption>
+          </figure>
+
+          <figure class="group-photo-card" tabindex="0" data-caption="Prof. Xiaoyu Tang&rsquo;s Lab &middot; RI-LAB">
+            <div class="group-photo-frame">
+              <img src="./assets/groups/scnu-rilab.jpg" alt="Group photo of Prof. Xiaoyu Tang's Lab (RI-LAB)" loading="lazy" />
+            </div>
+            <figcaption class="art-caption">Prof. Xiaoyu Tang&rsquo;s Lab &middot; RI-LAB</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPDATES -->
+    <section id="updates" class="section panel reveal">
+      <div class="section-head">
+        <h2 class="section-kicker">Updates</h2>
+      </div>
+
+      <ul class="updates-list">
+        <li class="update-row">
+          <span class="update-tag">[Upcoming]</span>
+          <span><strong>TokCap-Next</strong> is coming soon &mdash; multi-shot world-grounded 3D human motion capture across camera cuts.</span>
+        </li>
+        <li class="update-row">
+          <span class="update-tag">[Upcoming]</span>
+          <span><strong>ChatBeing</strong> is coming soon &mdash; full-duplex spoken dialogue and expressive 3D motion generation.</span>
+        </li>
+        <li class="update-row">
+          <span class="update-tag">[Upcoming]</span>
+          <span><strong>UniStreamX</strong> is coming soon &mdash; unified streaming human motion generation with real-time switching across text, music, and speech.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research" class="section panel reveal">
+      <div class="section-head">
+        <h2 class="section-kicker">Research</h2>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter publications by topic">
+        <button class="filter-btn active" type="button" data-pub-filter="all">All (10)</button>
+        <button class="filter-btn" type="button" data-pub-filter="motion">Motion &amp; Multimodal (4)</button>
+        <button class="filter-btn" type="button" data-pub-filter="cv">Vision &amp; Remote Sensing (6)</button>
+      </div>
+
+      <div class="paper-list">
+        <!-- 1. TokCap -->
+        <article class="paper-card" data-category="motion">
+          <div class="paper-thumb" tabindex="0" data-caption="TokCap: All-in-Tokens Real-Time World-Grounded Video Motion Capture">
+            <img src="./assets/papers/tokcap.jpg" alt="TokCap overview figure" loading="lazy" />
+          </div>
+          <div class="paper-body">
+            <div class="paper-meta">
+              <span class="paper-venue-pill">arXiv</span>
+              <span class="paper-year">2026</span>
+              <span class="paper-role">First author</span>
+            </div>
+            <h3 class="paper-title">
+              <a href="https://jundong-dev.github.io/TokCap-project-page/" target="_blank" rel="noopener noreferrer">TokCap: All-in-Tokens Real-Time World-Grounded Video Motion Capture</a>
+            </h3>
+            <p class="paper-authors">
+              <strong>Jun Dong</strong>, Zhongyuan Hu, Ronghui Li, Jiazhi Shu, Yunqi Zhao, Yifei Zhu, Linchao Bao, Di Kang, Taku Komura, Xiu Li
+            </p>
+            <p class="paper-desc">
+              Real-time world-grounded monocular video motion capture unifying local pose, root trajectory, and body shape through a discrete token interface.
+            </p>
+            <div class="paper-links">
+              <a href="https://jundong-dev.github.io/TokCap-project-page/" target="_blank" rel="noopener noreferrer">Project &#8599;</a>
+              <a href="https://arxiv.org/abs/2612.19271" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
+              <a href="https://arxiv.org/pdf/2612.19271" target="_blank" rel="noopener noreferrer">PDF &#8599;</a>
+              <a href="https://github.com/JunDong-dev/TokCap" target="_blank" rel="noopener noreferrer">Code &#8599;</a>
+            </div>
+            <details class="citation">
+              <summary>BibTeX</summary>
+              <div class="citation-body">
+                <pre>@article{dong2026tokcap,
+  title={TokCap: All-in-Tokens Real-Time World-Grounded Video Motion Capture},
+  author={Dong, Jun and Hu, Zhongyuan and Li, Ronghui and Shu, Jiazhi and Zhao, Yunqi and Zhu, Yifei and Bao, Linchao and Kang, Di and Komura, Taku and Li, Xiu},
+  journal={arXiv preprint arXiv:2612.19271},
+  year={2026}
+}</pre>
+                <button class="copy-citation" type="button">Copy</button>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- 2. DuoFlow -->
+        <article class="paper-card" data-category="motion">
+          <div class="paper-thumb" tabindex="0" data-caption="DuoFlow: Towards Synchronized Speech and Motion Generation with Fine-Grained Control">
+            <img src="./assets/papers/duoflow.jpg" alt="DuoFlow overview figure" loading="lazy" />
+          </div>
+          <div class="paper-body">
+            <div class="paper-meta">
+              <span class="paper-venue-pill">arXiv</span>
+              <span class="paper-year">2026</span>
+              <span class="paper-role">Co-first author</span>
+            </div>
+            <h3 class="paper-title">
+              <a href="https://jundong-dev.github.io/DuoFlow-project-page" target="_blank" rel="noopener noreferrer">DuoFlow: Towards Synchronized Speech and Motion Generation with Fine-Grained Control</a>
+            </h3>
+            <p class="paper-authors">
+              <strong>Jun Dong*</strong>, Ronghui Li*, Zhongyuan Hu, Yunqi Zhao, Lijie Guo, Ruizhang Xu, Di Kang, Linchao Bao, Xiu Li
+            </p>
+            <p class="paper-desc">
+              Dual-stream latent flow matching for synchronized speech and full-body motion generation with fine-grained vocal and hierarchical action control.
+            </p>
+            <div class="paper-links">
+              <a href="https://jundong-dev.github.io/DuoFlow-project-page" target="_blank" rel="noopener noreferrer">Project &#8599;</a>
+              <a href="https://arxiv.org/abs/2611.21530" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
+              <a href="https://arxiv.org/pdf/2611.21530" target="_blank" rel="noopener noreferrer">PDF &#8599;</a>
+              <a href="https://github.com/JunDong-dev/DuoFlow" target="_blank" rel="noopener noreferrer">Code &#8599;</a>
+            </div>
+            <details class="citation">
+              <summary>BibTeX</summary>
+              <div class="citation-body">
+                <pre>@article{dong2026duoflow,
+  title={DuoFlow: Towards Synchronized Speech and Motion Generation with Fine-Grained Control},
+  author={Dong, Jun and Li, Ronghui and Hu, Zhongyuan and Zhao, Yunqi and Guo, Lijie and Xu, Ruizhang and Kang, Di and Bao, Linchao and Li, Xiu},
+  journal={arXiv preprint arXiv:2611.21530},
+  year={2026}
+}</pre>
+                <button class="copy-citation" type="button">Copy</button>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- 3. SignGPT -->
+        <article class="paper-card" data-category="motion">
+          <div class="paper-thumb" tabindex="0" data-caption="SignGPT: Toward LLM-Mediated Sign Language Interaction through Gloss-Free Translation and Generation">
+            <img src="./assets/papers/signgpt.jpg" alt="SignGPT overview figure" loading="lazy" />
+          </div>
+          <div class="paper-body">
+            <div class="paper-meta">
+              <span class="paper-venue-pill">arXiv</span>
+              <span class="paper-year">2026</span>
+              <span class="paper-role">Co-first author</span>
+            </div>
+            <h3 class="paper-title">
+              <a href="https://signgpt-demo.github.io/sign-language-interaction-demo/" target="_blank" rel="noopener noreferrer">SignGPT: Toward LLM-Mediated Sign Language Interaction through Gloss-Free Translation and Generation</a>
+            </h3>
+            <p class="paper-authors">
+              Ronghui Li*, <strong>Jun Dong*</strong>, Zhongyuan Hu, Zunnan Xu, Jun Zhou, Liyuan Chen, Shuoling Liu, Jiangpeng Yan, Jie Guo, Xiu Li, Linchao Bao
+            </p>
+            <p class="paper-desc">
+              Unifying gloss-free sign language translation, generation, and conversation inside a shared LLM with part-aware hierarchical motion representations.
+            </p>
+            <div class="paper-links">
+              <a href="https://signgpt-demo.github.io/sign-language-interaction-demo/" target="_blank" rel="noopener noreferrer">Project &#8599;</a>
+              <a href="https://arxiv.org/abs/2609.21709" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
+              <a href="https://arxiv.org/pdf/2609.21709" target="_blank" rel="noopener noreferrer">PDF &#8599;</a>
+            </div>
+            <details class="citation">
+              <summary>BibTeX</summary>
+              <div class="citation-body">
+                <pre>@article{li2026signgpt,
+  title={SignGPT: Toward LLM-Mediated Sign Language Interaction through Gloss-Free Translation and Generation},
+  author={Li, Ronghui and Dong, Jun and Hu, Zhongyuan and Xu, Zunnan and Zhou, Jun and Chen, Liyuan and Liu, Shuoling and Yan, Jiangpeng and Guo, Jie and Li, Xiu and Bao, Linchao},
+  journal={arXiv preprint arXiv:2609.21709},
+  year={2026}
+}</pre>
+                <button class="copy-citation" type="button">Copy</button>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- 4. MotionMontage -->
+        <article class="paper-card" data-category="motion">
+          <div class="paper-thumb" tabindex="0" data-caption="MotionMontage: Towards Controllable Cinematic Human–Camera Motion Generation">
+            <img src="./assets/papers/motionmontage.jpg" alt="MotionMontage overview figure" loading="lazy" />
+          </div>
+          <div class="paper-body">
+            <div class="paper-meta">
+              <span class="paper-venue-pill">arXiv</span>
+              <span class="paper-year">2026</span>
+            </div>
+            <h3 class="paper-title">
+              <a href="https://yuchy-zhao.github.io/MotionMontage/" target="_blank" rel="noopener noreferrer">MotionMontage: Towards Controllable Cinematic Human&ndash;Camera Motion Generation</a>
+            </h3>
+            <p class="paper-authors">
+              Ruizhang Xu*, Yunqi Zhao*, Zhongyuan Hu*, <strong>Jun Dong</strong>, Jiazhi Shu, Lijie Guo, Ronghui Li, Jie Guo, Di Kang, Linchao Bao, Xiu Li
+            </p>
+            <p class="paper-desc">
+              Jointly generating 3D human motion and multi-shot cinematic camera trajectories with close-ups and hard cuts via MontageDiT.
+            </p>
+            <div class="paper-links">
+              <a href="https://yuchy-zhao.github.io/MotionMontage/" target="_blank" rel="noopener noreferrer">Project &#8599;</a>
+              <a href="https://arxiv.org/abs/2612.13372" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
+              <a href="https://arxiv.org/pdf/2612.13372" target="_blank" rel="noopener noreferrer">PDF &#8599;</a>
+            </div>
+            <details class="citation">
+              <summary>BibTeX</summary>
+              <div class="citation-body">
+                <pre>@article{xu2026motionmontage,
+  title={MotionMontage: Towards Controllable Cinematic Human-Camera Motion Generation},
+  author={Xu, Ruizhang and Zhao, Yunqi and Hu, Zhongyuan and Dong, Jun and Shu, Jiazhi and Guo, Lijie and Li, Ronghui and Guo, Jie and Kang, Di and Bao, Linchao and Li, Xiu},
+  journal={arXiv preprint arXiv:2612.13372},
+  year={2026}
+}</pre>
+                <button class="copy-citation" type="button">Copy</button>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- 5. OptiSAR-Net++ -->
+        <article class="paper-card" data-category="cv">
+          <div class="paper-thumb" tabindex="0" data-caption="OptiSAR-Net++: Cross-Domain Remote Sensing Visual Grounding Architecture">
+            <img src="./assets/papers/optisar-pp.jpg" alt="OptiSAR-Net++ architecture figure" loading="lazy" />
+          </div>
+          <div class="paper-body">
+            <div class="paper-meta">
+              <span class="paper-venue-pill">arXiv</span>
+              <span class="paper-year">2026</span>
+              <span class="paper-role">Student first author</span>
+            </div>
+            <h3 class="paper-title">
+              <a href="https://arxiv.org/abs/2603.24876" target="_blank" rel="noopener noreferrer">OptiSAR-Net++: A Large-Scale Benchmark and Transformer-Free Framework for Cross-Domain Remote Sensing Visual Grounding</a>
+            </h3>
+            <p class="paper-authors">Xiaoyu Tang, <strong>Jun Dong</strong>, Jintao Cheng, Rui Fan</p>
+            <p class="paper-desc">
+              Introduces the large-scale OptSAR-RSVG benchmark and a transformer-free CLIP-based framework for optical&ndash;SAR cross-domain visual grounding.
+            </p>
+            <div class="paper-links">
+              <a href="https://arxiv.org/abs/2603.24876" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
+              <a href="https://arxiv.org/pdf/2603.24876" target="_blank" rel="noopener noreferrer">PDF &#8599;</a>
+              <a href="https://github.com/JunDong-dev/OptiSAR-Net-PlusPlus" target="_blank" rel="noopener noreferrer">Code &#8599;</a>
+            </div>
+            <details class="citation">
+              <summary>BibTeX</summary>
+              <div class="citation-body">
+                <pre>@article{tang2026optisarpp,
+  title={OptiSAR-Net++: A Large-Scale Benchmark and Transformer-Free Framework for Cross-Domain Remote Sensing Visual Grounding},
+  author={Tang, Xiaoyu and Dong, Jun and Cheng, Jintao and Fan, Rui},
+  journal={arXiv preprint arXiv:2603.24876},
+  year={2026}
+}</pre>
+                <button class="copy-citation" type="button">Copy</button>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- 9. OptiSAR-Net -->
+        <article class="paper-card" data-category="cv">
+          <div class="paper-thumb" tabindex="0" data-caption="OptiSAR-Net: A Cross-Domain Ship Detection Method for Multisource Remote Sensing Data">
+            <img src="./assets/papers/optisar-net.jpg" alt="OptiSAR-Net framework figure" loading="lazy" />
+          </div>
+          <div class="paper-body">
+            <div class="paper-meta">
+              <span class="paper-venue-pill">IEEE TGRS</span>
+              <span class="paper-year">2024</span>
+              <span class="paper-role">First author</span>
+            </div>
+            <h3 class="paper-title">
+              <a href="https://ieeexplore.ieee.org/document/10757443" target="_blank" rel="noopener noreferrer">OptiSAR-Net: A Cross-Domain Ship Detection Method for Multisource Remote Sensing Data</a>
+            </h3>
+            <p class="paper-authors"><strong>Jun Dong</strong>, Jiewen Feng, Xiaoyu Tang</p>
+            <p class="paper-desc">
+              Lightweight end-to-end cross-domain ship detection across optical and SAR remote sensing imagery with dual adaptive attention.
+            </p>
+            <div class="paper-links">
+              <a href="https://ieeexplore.ieee.org/document/10757443" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
+              <a href="https://github.com/SCNU-RISLAB/OptiSAR-Net" target="_blank" rel="noopener noreferrer">Code &#8599;</a>
+            </div>
+            <details class="citation">
+              <summary>BibTeX</summary>
+              <div class="citation-body">
+                <pre>@article{dong2024optisar,
+  title={OptiSAR-Net: A Cross-Domain Ship Detection Method for Multisource Remote Sensing Data},
+  author={Dong, Jun and Feng, Jiewen and Tang, Xiaoyu},
+  journal={IEEE Transactions on Geoscience and Remote Sensing},
+  volume={62},
+  year={2024},
+  doi={10.1109/TGRS.2024.3502447}
+}</pre>
+                <button class="copy-citation" type="button">Copy</button>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- 10. EdgeAnt / IoT-J -->
+        <article class="paper-card" data-category="cv">
+          <div class="paper-thumb" tabindex="0" data-caption="Real-Time AIoT for AAV Antenna Interference Detection via Edge-Cloud Collaboration">
+            <img src="./assets/papers/edgeant.jpg" alt="EdgeAnt framework figure" loading="lazy" />
+          </div>
+          <div class="paper-body">
+            <div class="paper-meta">
+              <span class="paper-venue-pill">IEEE IoT-J</span>
+              <span class="paper-year">2025</span>
+              <span class="paper-role">First author</span>
+            </div>
+            <h3 class="paper-title">
+              <a href="https://ieeexplore.ieee.org/document/10782998" target="_blank" rel="noopener noreferrer">Real-Time AIoT for AAV Antenna Interference Detection via Edge-Cloud Collaboration</a>
+            </h3>
+            <p class="paper-authors"><strong>Jun Dong</strong>, Jintao Cheng, Jin Wu, Chengxi Zhang, Shunyi Zhao, Xiaoyu Tang</p>
+            <p class="paper-desc">
+              Real-time AIoT drone inspection for signal-interference antennas via optimized edge&ndash;cloud collaboration and lightweight detection and tracking.
+            </p>
+            <div class="paper-links">
+              <a href="https://ieeexplore.ieee.org/document/10782998" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
+              <a href="https://arxiv.org/abs/2412.03055" target="_blank" rel="noopener noreferrer">arXiv &#8599;</a>
+              <a href="https://arxiv.org/pdf/2412.03055" target="_blank" rel="noopener noreferrer">PDF &#8599;</a>
+              <a href="https://github.com/SCNU-RISLAB/EdgeAnt" target="_blank" rel="noopener noreferrer">Code &#8599;</a>
+            </div>
+            <details class="citation">
+              <summary>BibTeX</summary>
+              <div class="citation-body">
+                <pre>@article{dong2025edgeant,
+  title={Real-Time AIoT for AAV Antenna Interference Detection via Edge-Cloud Collaboration},
+  author={Dong, Jun and Cheng, Jintao and Wu, Jin and Zhang, Chengxi and Zhao, Shunyi and Tang, Xiaoyu},
+  journal={IEEE Internet of Things Journal},
+  volume={12},
+  number={8},
+  pages={10664--10680},
+  year={2025},
+  doi={10.1109/JIOT.2024.3512867}
+}</pre>
+                <button class="copy-citation" type="button">Copy</button>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- 11. YSOOB -->
+        <article class="paper-card" data-category="cv">
+          <div class="paper-thumb" tabindex="0" data-caption="You Sense Only Once Beneath: Ultra-Light Real-Time Underwater Object Detection">
+            <img src="./assets/papers/ysoob.jpg" alt="YSOOB architecture figure" loading="lazy" />
+          </div>
+          <div class="paper-body">
+            <div class="paper-meta">
+              <span class="paper-venue-pill">IEEE RCAR</span>
+              <span class="paper-year">2025</span>
+              <span class="paper-role">First author</span>
+            </div>
+            <h3 class="paper-title">
+              <a href="https://arxiv.org/abs/2504.15694" target="_blank" rel="noopener noreferrer">You Sense Only Once Beneath: Ultra-Light Real-Time Underwater Object Detection</a>
+            </h3>
+            <p class="paper-authors"><strong>Jun Dong</strong>, Wenli Wu, Jintao Cheng, Xiaoyu Tang</p>
+            <p class="paper-desc">
+              Ultra-light 1.2M-parameter underwater object detector pairing a multi-spectrum wavelet encoder with efficient resampling for real-time edge inference.
+            </p>
+            <div class="paper-links">
+              <a href="https://arxiv.org/abs/2504.15694" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
+              <a href="https://arxiv.org/pdf/2504.15694" target="_blank" rel="noopener noreferrer">PDF &#8599;</a>
+            </div>
+            <details class="citation">
+              <summary>BibTeX</summary>
+              <div class="citation-body">
+                <pre>@inproceedings{dong2025ysoob,
+  title={You Sense Only Once Beneath: Ultra-Light Real-Time Underwater Object Detection},
+  author={Dong, Jun and Wu, Wenli and Cheng, Jintao and Tang, Xiaoyu},
+  booktitle={IEEE International Conference on Real-time Computing and Robotics (RCAR)},
+  year={2025}
+}</pre>
+                <button class="copy-citation" type="button">Copy</button>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- 12. MTCS -->
+        <article class="paper-card" data-category="cv">
+          <div class="paper-thumb" tabindex="0" data-caption="MTCS: A Multitask Framework for End-to-End UAV-Based Photovoltaic Panels Damage Assessment">
+            <img src="./assets/papers/mtcs.jpg" alt="MTCS model architecture diagram" loading="lazy" />
+          </div>
+          <div class="paper-body">
+            <div class="paper-meta">
+              <span class="paper-venue-pill">IEEE JSTARS</span>
+              <span class="paper-year">2026</span>
+            </div>
+            <h3 class="paper-title">
+              <a href="https://doi.org/10.1109/JSTARS.2026.3670114" target="_blank" rel="noopener noreferrer">MTCS: A Multitask Framework for End-to-End UAV-Based Photovoltaic Panels Damage Assessment</a>
+            </h3>
+            <p class="paper-authors">Xiaoyu Tang, Jianping Yue, Ao Shen, <strong>Jun Dong</strong>, Zhijian He</p>
+            <p class="paper-desc">
+              Single-pass multitask UAV framework jointly performing photovoltaic panel damage segmentation and hail-impact counting.
+            </p>
+            <div class="paper-links">
+              <a href="https://doi.org/10.1109/JSTARS.2026.3670114" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
+              <a href="https://github.com/SCNU-RISLAB/MTCS" target="_blank" rel="noopener noreferrer">Code &#8599;</a>
+            </div>
+            <details class="citation">
+              <summary>BibTeX</summary>
+              <div class="citation-body">
+                <pre>@article{tang2026mtcs,
+  title={MTCS: A Multitask Framework for End-to-End UAV-Based Photovoltaic Panels Damage Assessment},
+  author={Tang, Xiaoyu and Yue, Jianping and Shen, Ao and Dong, Jun and He, Zhijian},
+  journal={IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing},
+  year={2026},
+  doi={10.1109/JSTARS.2026.3670114}
+}</pre>
+                <button class="copy-citation" type="button">Copy</button>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- 13. LEPS -->
+        <article class="paper-card" data-category="cv">
+          <div class="paper-thumb" tabindex="0" data-caption="LEPS: A Lightweight and Effective Single-Stage Detector for Pothole Segmentation">
+            <img src="./assets/papers/leps.jpg" alt="LEPS framework figure" loading="lazy" />
+          </div>
+          <div class="paper-body">
+            <div class="paper-meta">
+              <span class="paper-venue-pill">IEEE Sensors J.</span>
+              <span class="paper-year">2024</span>
+            </div>
+            <h3 class="paper-title">
+              <a href="https://ieeexplore.ieee.org/document/10315064" target="_blank" rel="noopener noreferrer">LEPS: A Lightweight and Effective Single-Stage Detector for Pothole Segmentation</a>
+            </h3>
+            <p class="paper-authors">Xiaoning Huang, Jintao Cheng, Qiuchi Xiang, <strong>Jun Dong</strong>, Jin Wu, Rui Fan</p>
+            <p class="paper-desc">
+              Compact single-stage instance segmentation detector for timely real-time road pothole perception on edge devices.
+            </p>
+            <div class="paper-links">
+              <a href="https://ieeexplore.ieee.org/document/10315064" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
+              <a href="https://github.com/SCNU-RISLAB/LEPS" target="_blank" rel="noopener noreferrer">Code &#8599;</a>
+            </div>
+            <details class="citation">
+              <summary>BibTeX</summary>
+              <div class="citation-body">
+                <pre>@article{huang2024leps,
+  title={LEPS: A Lightweight and Effective Single-Stage Detector for Pothole Segmentation},
+  author={Huang, Xiaoning and Cheng, Jintao and Xiang, Qiuchi and Dong, Jun and Wu, Jin and Fan, Rui},
+  journal={IEEE Sensors Journal},
+  volume={24},
+  number={14},
+  pages={22045--22055},
+  year={2024},
+  doi={10.1109/JSEN.2023.3330335}
+}</pre>
+                <button class="copy-citation" type="button">Copy</button>
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section panel reveal">
+      <div class="section-head">
+        <h2 class="section-kicker">Experience</h2>
+      </div>
+
+      <div class="experience-list">
+        <article class="experience-card">
+          <div class="exp-logo-box">
+            <img src="./assets/logos/tencent.png" alt="Tencent logo" />
+          </div>
+          <div class="exp-body">
+            <h3>Tencent &middot; IEG Motus AI</h3>
+            <p class="exp-role">3D Algorithm Intern</p>
+          </div>
+          <span class="exp-date">Dec 2026 &ndash; Present</span>
+        </article>
+
+        <article class="experience-card">
+          <div class="exp-logo-box">
+            <img src="./assets/logos/tsinghua.png" alt="Tsinghua University logo" />
+          </div>
+          <div class="exp-body">
+            <h3>Tsinghua University</h3>
+            <p class="exp-role">M.Eng. in Electronic Information (AI)</p>
+          </div>
+          <span class="exp-date">Jun 2026 &ndash; Present</span>
+        </article>
+
+        <article class="experience-card">
+          <div class="exp-logo-box">
+            <img src="./assets/logos/liauto.png" alt="Li Auto logo" />
+          </div>
+          <div class="exp-body">
+            <h3>Li Auto</h3>
+            <p class="exp-role">VLA Foundation Model Algorithm Intern &middot; Autonomous Driving</p>
+          </div>
+          <span class="exp-date">Jun 2026 &ndash; Aug 2026</span>
+        </article>
+
+        <article class="experience-card">
+          <div class="exp-logo-box">
+            <img src="./assets/logos/scnu.png" alt="South China Normal University logo" />
+          </div>
+          <div class="exp-body">
+            <h3>South China Normal University</h3>
+            <p class="exp-role">B.Eng. in Internet of Things Engineering &middot; RI-LAB Undergraduate Team Lead</p>
+          </div>
+          <span class="exp-date">Sep 2022 &ndash; Jun 2026</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- AWARDS -->
+    <section id="awards" class="section panel reveal">
+      <div class="section-head">
+        <h2 class="section-kicker">Selected Honors &amp; Awards</h2>
+      </div>
+
+      <div class="award-list">
+        <div class="award-row">
+          <span class="award-year">2026/09</span>
+          <span>Outstanding Camper, 41st Tsinghua University Summer Youth League School (Graduate Class) &amp; 17th SIGS Student Innovation Leadership Camp</span>
+        </div>
+        <div class="award-row">
+          <span class="award-year">2026/06</span>
+          <span>
+            <a class="award-link" href="https://news.scnu.edu.cn/73177/8" target="_blank" rel="noopener noreferrer">Outstanding Communist Party Member, Guangdong Provincial Education Working Committee <em>(sole undergraduate recipient)</em><span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+          </span>
+        </div>
+        <div class="award-row">
+          <span class="award-year">2024&ndash;2025</span>
+          <span>
+            <a class="award-link" href="https://news.scnu.edu.cn/72842" target="_blank" rel="noopener noreferrer"><strong>National Scholarship</strong> (2&times;) &mdash; selected among the Top 100 National Representatives in the 2024&ndash;2025 National Scholarship Laureate Directory<span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+          </span>
+        </div>
+        <div class="award-row">
+          <span class="award-year">2024&ndash;2025</span>
+          <span>Top Ten Liru Scholars, South China Normal University</span>
+        </div>
+        <div class="award-row">
+          <span class="award-year">2024</span>
+          <span>Top One Hundred Youth League Members, South China Normal University</span>
+        </div>
+        <div class="award-row">
+          <span class="award-year">2022&ndash;2025</span>
+          <span>First-Class Comprehensive Scholarship, South China Normal University (3&times;)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEYOND RESEARCH & DYNAMIC PHOTO WALL -->
+    <section id="misc" class="section panel reveal">
+      <div class="section-head">
+        <h2 class="section-kicker">Beyond Research &amp; Photo Wall</h2>
+        <div class="gallery-controls" aria-label="Photo stream controls">
+          <button id="gallery-prev" class="gallery-ctrl-btn icon-only" type="button" aria-label="Scroll left">&#10094;</button>
+          <button id="gallery-toggle" class="gallery-ctrl-btn" type="button" aria-pressed="false">Pause</button>
+          <button id="gallery-next" class="gallery-ctrl-btn icon-only" type="button" aria-label="Scroll right">&#10095;</button>
+        </div>
+      </div>
+
+      <p class="misc-bio">
+        Outside the lab, my lucky number is <strong>4</strong> and my favorite singer is
+        <strong>G.E.M. (Gloria Tang)</strong>. I enjoy <strong>football</strong>,
+        <strong>fitness</strong>, <strong>hiking</strong>, <strong>traveling</strong>, and
+        <strong>photography</strong>, with a lifelong dream of <strong>summiting Mount Everest</strong>
+        one day. Here are a few frames collected along the way.
+      </p>
+
+      <div id="photo-stream-viewport" class="photo-stream-viewport" aria-label="Scrolling photo gallery">
+        <div id="photo-stream-track" class="photo-stream-track"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-quote">&ldquo;Grateful for everyone and everything that has shaped who I am.&rdquo;</p>
+    <p class="footer-meta">
+      Last updated: December 2026. &copy; 2026 Jun Dong. Homepage style inspired by
+      <a href="https://ruihong04.github.io/" target="_blank" rel="noopener noreferrer">Ruihong Shen (ruihong04.github.io)</a>.
+    </p>
+  </footer>
+
+  <!-- Lightbox Viewer -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Image preview">
+    <button id="lightbox-close" class="lightbox-btn lightbox-close" type="button" aria-label="Close preview">&times;</button>
+    <button id="lightbox-prev" class="lightbox-btn lightbox-prev" type="button" aria-label="Previous photo">&#10094;</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      <div class="lightbox-meta">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <p id="lightbox-counter" class="lightbox-counter"></p>
+      </div>
+    </div>
+    <button id="lightbox-next" class="lightbox-btn lightbox-next" type="button" aria-label="Next photo">&#10095;</button>
+  </div>
+
+  <script src="./main.js?v=12"></script>
+</body>
+</html>
