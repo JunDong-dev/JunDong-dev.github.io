@@ -151,6 +151,71 @@
   const galleryPrevBtn = document.getElementById("gallery-prev");
   const galleryNextBtn = document.getElementById("gallery-next");
 
+  const PHOTO_LIKES_KEY = "jd-photo-likes-v1";
+  let likedPhotos = {};
+  try {
+    const raw = localStorage.getItem(PHOTO_LIKES_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") likedPhotos = parsed;
+    }
+  } catch (_err) {
+    likedPhotos = {};
+  }
+
+  let triggerLikeSparkles = () => {};
+
+  function savePhotoLikes() {
+    try {
+      localStorage.setItem(PHOTO_LIKES_KEY, JSON.stringify(likedPhotos));
+    } catch (_err) {
+      // Ignore storage quota / private mode errors
+    }
+  }
+
+  function applyLikeBtnState(btn, liked, animate) {
+    if (!btn) return;
+    btn.classList.toggle("is-liked", liked);
+    btn.setAttribute("aria-pressed", String(liked));
+    btn.setAttribute("aria-label", liked ? "Unlike photo" : "Like photo");
+    const label = btn.querySelector(".like-label");
+    if (label) label.textContent = liked ? "Liked" : "Like";
+    if (animate) {
+      btn.classList.remove("is-popping");
+      void btn.offsetWidth;
+      btn.classList.add("is-popping");
+    }
+  }
+
+  function syncPhotoLikeUI(file, animate) {
+    const liked = Boolean(likedPhotos[file]);
+    document
+      .querySelectorAll(`.photo-like-btn[data-photo-file="${CSS.escape(file)}"]`)
+      .forEach((btn) => applyLikeBtnState(btn, liked, animate));
+  }
+
+  function togglePhotoLike(file, originEvent) {
+    if (!file) return;
+    const nextLiked = !likedPhotos[file];
+    if (nextLiked) {
+      likedPhotos[file] = true;
+    } else {
+      delete likedPhotos[file];
+    }
+    savePhotoLikes();
+    syncPhotoLikeUI(file, nextLiked);
+    if (nextLiked && originEvent) {
+      let cx = originEvent.clientX;
+      let cy = originEvent.clientY;
+      if (!cx && !cy && originEvent.currentTarget) {
+        const rect = originEvent.currentTarget.getBoundingClientRect();
+        cx = rect.left + rect.width / 2;
+        cy = rect.top + rect.height / 2;
+      }
+      if (cx || cy) triggerLikeSparkles(cx, cy);
+    }
+  }
+
   let galleryItems = [];
   let streamOffset = 0;
   let streamTargetNudge = 0;
@@ -179,6 +244,20 @@
     img.alt = caption || `Gallery photo ${idx + 1}`;
     img.loading = "lazy";
     wrap.appendChild(img);
+
+    const likeBtn = document.createElement("button");
+    likeBtn.className = "photo-like-btn";
+    likeBtn.type = "button";
+    likeBtn.setAttribute("data-photo-file", item.file);
+    if (isClone) likeBtn.setAttribute("tabindex", "-1");
+    likeBtn.innerHTML =
+      '<svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />' +
+      "</svg>" +
+      '<span class="like-label">Like</span>';
+    applyLikeBtnState(likeBtn, Boolean(likedPhotos[item.file]), false);
+    wrap.appendChild(likeBtn);
+
     fig.appendChild(wrap);
 
     if (caption) {
@@ -280,6 +359,7 @@
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
   const lightboxCounter = document.getElementById("lightbox-counter");
+  const lightboxLike = document.getElementById("lightbox-like");
   const lightboxClose = document.getElementById("lightbox-close");
   const lightboxPrev = document.getElementById("lightbox-prev");
   const lightboxNext = document.getElementById("lightbox-next");
@@ -297,12 +377,18 @@
     lightboxCaption.textContent = capText;
     lightboxCaption.style.display = capText ? "" : "none";
     lightboxCounter.textContent = `${currentPhotoIdx + 1} / ${galleryItems.length}`;
+    if (lightboxLike) {
+      lightboxLike.classList.remove("is-hidden");
+      lightboxLike.setAttribute("data-photo-file", item.file);
+      applyLikeBtnState(lightboxLike, Boolean(likedPhotos[item.file]), false);
+    }
   }
 
   function openGalleryLightbox(idx) {
     galleryMode = true;
     lightboxPrev.classList.remove("is-hidden");
     lightboxNext.classList.remove("is-hidden");
+    if (lightboxLike) lightboxLike.classList.remove("is-hidden");
     showPhoto(idx);
     lightbox.classList.add("is-open");
     lightbox.setAttribute("aria-hidden", "false");
@@ -313,6 +399,10 @@
     galleryMode = false;
     lightboxPrev.classList.add("is-hidden");
     lightboxNext.classList.add("is-hidden");
+    if (lightboxLike) {
+      lightboxLike.classList.add("is-hidden");
+      lightboxLike.removeAttribute("data-photo-file");
+    }
     lightboxImg.src = img.src;
     lightboxImg.alt = img.alt;
     lightboxCaption.textContent = caption;
@@ -329,14 +419,29 @@
     document.body.style.overflow = "";
   }
 
+  if (lightboxLike) {
+    lightboxLike.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const file = lightboxLike.getAttribute("data-photo-file");
+      if (file) togglePhotoLike(file, e);
+    });
+  }
+
   if (streamTrack) {
     streamTrack.addEventListener("click", (e) => {
+      const likeBtn = e.target.closest(".photo-like-btn");
+      if (likeBtn) {
+        e.stopPropagation();
+        togglePhotoLike(likeBtn.getAttribute("data-photo-file"), e);
+        return;
+      }
       const card = e.target.closest(".photo-card");
       if (!card) return;
       const idx = parseInt(card.getAttribute("data-photo-idx") || "0", 10);
       openGalleryLightbox(idx);
     });
     streamTrack.addEventListener("keydown", (e) => {
+      if (e.target.closest(".photo-like-btn")) return;
       if (e.key !== "Enter" && e.key !== " ") return;
       const card = e.target.closest(".photo-card");
       if (!card) return;
@@ -1308,8 +1413,36 @@
       });
     };
 
+    // Rosy heart-themed sparkle burst when liking a photo
+    triggerLikeSparkles = function (x, y) {
+      const rosePalette = ["#fb7185", "#f43f5e", "#fda4af", "#fde68a", "#fff1f2"];
+      rings.push({ x, y, r: 3, maxR: 36, alpha: 0.78, color: "#fb7185" });
+      for (let i = 0; i < 20; i++) {
+        const angle = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.25;
+        const speed = 1.6 + Math.random() * 2.4;
+        sparks.push({
+          x,
+          y,
+          px: x,
+          py: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.45,
+          life: 1.0,
+          decay: 0.02 + Math.random() * 0.012,
+          size: 1.7 + Math.random() * 1.4,
+          color: rosePalette[i % rosePalette.length],
+          twinkle: Math.random() * Math.PI * 2,
+        });
+      }
+      if (!fwRunning) {
+        fwRunning = true;
+        window.requestAnimationFrame(stepFireworks);
+      }
+    };
+
     document.addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;
+      if (e.target && e.target.closest && e.target.closest(".photo-like-btn")) return;
       spawnFirework(e.clientX, e.clientY, false);
     });
   }

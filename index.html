@@ -8,7 +8,7 @@
     name="description"
     content="Academic homepage of Jun Dong — Master's student at Tsinghua University researching 3D motion."
   />
-  <link rel="stylesheet" href="./styles.css?v=9" />
+  <link rel="stylesheet" href="./styles.css?v=11" />
 </head>
 <body id="top">
   <div class="page-backdrop" aria-hidden="true"></div>
@@ -702,7 +702,15 @@
       <img id="lightbox-img" class="lightbox-img" src="" alt="" />
       <div class="lightbox-meta">
         <p id="lightbox-caption" class="lightbox-caption"></p>
-        <p id="lightbox-counter" class="lightbox-counter"></p>
+        <div class="lightbox-meta-row">
+          <p id="lightbox-counter" class="lightbox-counter"></p>
+          <button id="lightbox-like" class="photo-like-btn lightbox-like-btn" type="button" aria-label="Like photo" aria-pressed="false">
+            <svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span class="like-label">Like</span>
+          </button>
+        </div>
       </div>
     </div>
     <button id="lightbox-next" class="lightbox-btn lightbox-next" type="button" aria-label="Next photo">&#10095;</button>
@@ -710,6 +718,31 @@
 
   <!-- 5-Minute Stay Easter Egg -->
   <div id="easter-egg" class="easter-egg" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="easter-egg-title">
+    <div class="easter-newyear" aria-label="Happy New Year 2027">
+      <p class="easter-ny-script">Happy New Year</p>
+      <div class="easter-ny-year-row">
+        <svg class="easter-ny-star" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 1.5l2.3 7.2L21.5 11l-7.2 2.3L12 20.5l-2.3-7.2L2.5 11l7.2-2.3L12 1.5z" />
+        </svg>
+        <span class="easter-ny-year">2027</span>
+        <svg class="easter-ny-star" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 1.5l2.3 7.2L21.5 11l-7.2 2.3L12 20.5l-2.3-7.2L2.5 11l7.2-2.3L12 1.5z" />
+        </svg>
+      </div>
+      <svg class="easter-ny-swash" viewBox="0 0 280 18" fill="none" aria-hidden="true">
+        <path d="M16 12 C78 2, 202 2, 264 12" stroke="url(#nySwashGrad)" stroke-width="2.4" stroke-linecap="round" />
+        <defs>
+          <linearGradient id="nySwashGrad" x1="16" y1="0" x2="264" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fde68a" stop-opacity="0" />
+            <stop offset="28%" stop-color="#fde68a" stop-opacity="0.92" />
+            <stop offset="52%" stop-color="#fb7185" stop-opacity="0.95" />
+            <stop offset="76%" stop-color="#90d4fa" stop-opacity="0.92" />
+            <stop offset="100%" stop-color="#90d4fa" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
     <div class="easter-egg-card">
       <button id="easter-egg-close" class="easter-egg-close" type="button" aria-label="Close message">&times;</button>
       <h2 id="easter-egg-title" class="easter-egg-title">Thank You for Your Attention!</h2>
@@ -723,6 +756,6 @@
     </div>
   </div>
 
-  <script src="./main.js?v=13"></script>
+  <script src="./main.js?v=14"></script>
 </body>
 </html>

@@ -1193,10 +1193,83 @@ details.citation summary:hover {
 }
 
 .photo-card-img-wrap {
+  position: relative;
   width: 100%;
   height: 210px;
   overflow: hidden;
   background: var(--backdrop-mid);
+}
+
+.photo-like-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(8, 14, 26, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #eef4fc;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34);
+  transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.photo-like-btn:hover {
+  transform: scale(1.05);
+  border-color: rgba(251, 113, 133, 0.78);
+  background: rgba(22, 24, 42, 0.84);
+  color: #ffe4e6;
+}
+
+.photo-like-btn .heart-icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: fill 0.2s ease, stroke 0.2s ease, transform 0.22s ease;
+}
+
+.photo-like-btn.is-liked {
+  border-color: rgba(251, 113, 133, 0.86);
+  background: rgba(225, 29, 72, 0.34);
+  color: #ffe4e6;
+  box-shadow: 0 4px 16px rgba(244, 63, 94, 0.4);
+}
+
+.photo-like-btn.is-liked .heart-icon {
+  fill: #fb7185;
+  stroke: #fb7185;
+}
+
+.photo-like-btn.is-popping .heart-icon {
+  animation: heartPop 0.38s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.36);
+  }
+  72% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .photo-card.no-caption .photo-card-img-wrap {
@@ -1283,10 +1356,28 @@ details.citation summary:hover {
   letter-spacing: 0.025em;
 }
 
+.lightbox-meta-row {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
 .lightbox-counter {
-  margin: 4px 0 0;
-  font-size: 0.8rem;
+  margin: 0;
+  font-size: 0.82rem;
   color: #9cb3c9;
+}
+
+.lightbox-like-btn {
+  position: static;
+  padding: 6px 13px;
+  font-size: 0.78rem;
+}
+
+.lightbox-like-btn.is-hidden {
+  display: none;
 }
 
 .lightbox-btn {
@@ -1336,8 +1427,10 @@ details.citation summary:hover {
   inset: 0;
   z-index: 240;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: clamp(14px, 2.8vh, 28px);
   padding: 20px;
   background: rgba(4, 8, 18, 0.58);
   backdrop-filter: blur(6px);
@@ -1350,6 +1443,118 @@ details.citation summary:hover {
 .easter-egg.is-open {
   opacity: 1;
   pointer-events: auto;
+}
+
+/* Grand Artistic "Happy New Year 2027" Display */
+.easter-newyear {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  transform: translateY(-20px) scale(0.86);
+  opacity: 0;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+}
+
+.easter-egg.is-open .easter-newyear {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.easter-ny-script {
+  margin: 0 0 -0.18em;
+  padding: 0.08em 0.28em 0.22em;
+  font-family: "Snell Roundhand", "Brush Script MT", "Segoe Script", "Apple Chancery", Georgia, cursive;
+  font-size: clamp(2.45rem, 5.4vw, 4.1rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: 0.02em;
+  color: #fde68a;
+  background: linear-gradient(100deg, #fff7d6 0%, #fde68a 28%, #fbbf24 52%, #fb7185 76%, #fff7d6 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.42)) drop-shadow(0 6px 18px rgba(0, 0, 0, 0.58));
+  animation: nyShimmer 4.6s linear infinite;
+}
+
+.easter-ny-year-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.2vw, 22px);
+  margin-top: -2px;
+}
+
+.easter-ny-year {
+  font-family: "Didot", "Bodoni 72", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(3.3rem, 7.6vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: 0.12em;
+  padding-right: 0.12em;
+  color: #fff7d6;
+  background: linear-gradient(125deg, #ffffff 0%, #fde68a 30%, #f59e0b 55%, #f472b6 78%, #90d4fa 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 28px rgba(251, 191, 36, 0.45)) drop-shadow(0 8px 24px rgba(0, 0, 0, 0.62));
+  animation: nyShimmer 5.4s linear infinite reverse;
+}
+
+.easter-ny-star {
+  width: clamp(18px, 2.4vw, 26px);
+  height: clamp(18px, 2.4vw, 26px);
+  fill: #fde68a;
+  filter: drop-shadow(0 0 12px rgba(253, 230, 138, 0.85));
+  animation: nyStarTwinkle 2.2s ease-in-out infinite alternate;
+}
+
+.easter-ny-star:last-child {
+  fill: #90d4fa;
+  filter: drop-shadow(0 0 12px rgba(144, 212, 250, 0.85));
+  animation-delay: 0.7s;
+}
+
+.easter-ny-swash {
+  width: clamp(190px, 34vw, 290px);
+  height: auto;
+  margin-top: 2px;
+  filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.45));
+}
+
+@keyframes nyShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 220% 50%;
+  }
+}
+
+@keyframes nyStarTwinkle {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.84) rotate(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.16) rotate(12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .easter-ny-script,
+  .easter-ny-year,
+  .easter-ny-star,
+  .photo-like-btn.is-popping .heart-icon {
+    animation: none;
+  }
 }
 
 .easter-egg-card {
