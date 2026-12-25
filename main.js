@@ -151,8 +151,41 @@
   const galleryPrevBtn = document.getElementById("gallery-prev");
   const galleryNextBtn = document.getElementById("gallery-next");
 
+  const PHOTO_LIKES_API = "https://jundong-photo-likes.jundong-dev.workers.dev/api/likes";
   const PHOTO_LIKES_KEY = "jd-photo-likes-v1";
+  const VISITOR_ID_KEY = "jd-visitor-id-v1";
+
   let likedPhotos = {};
+  let likeCounts = {};
+  const pendingLikeOps = new Set();
+
+  function getOrCreateVisitorId() {
+    try {
+      const existing = localStorage.getItem(VISITOR_ID_KEY);
+      if (existing && /^[A-Za-z0-9_-]{8,80}$/.test(existing)) return existing;
+    } catch (_err) {
+      // Ignore storage read error
+    }
+    let id = "";
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+      id = window.crypto.randomUUID().replace(/-/g, "");
+    } else if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+      const buf = new Uint8Array(16);
+      window.crypto.getRandomValues(buf);
+      id = Array.from(buf, (b) => b.toString(16).padStart(2, "0")).join("");
+    } else {
+      id = `v_${Date.now().toString(36)}_${Math.floor(Math.random() * 1e9).toString(36)}`;
+    }
+    try {
+      localStorage.setItem(VISITOR_ID_KEY, id);
+    } catch (_err) {
+      // Ignore storage write error
+    }
+    return id;
+  }
+
+  const visitorId = getOrCreateVisitorId();
+
   try {
     const raw = localStorage.getItem(PHOTO_LIKES_KEY);
     if (raw) {
@@ -173,13 +206,25 @@
     }
   }
 
-  function applyLikeBtnState(btn, liked, animate) {
+  function formatLikeCount(n) {
+    const val = Math.max(0, Number(n) || 0);
+    if (val >= 1000) {
+      return `${(val / 1000).toFixed(val >= 10000 ? 0 : 1)}k`;
+    }
+    return String(val);
+  }
+
+  function applyLikeBtnState(btn, liked, count, animate) {
     if (!btn) return;
+    const safeCount = Math.max(0, Number(count) || 0);
     btn.classList.toggle("is-liked", liked);
     btn.setAttribute("aria-pressed", String(liked));
-    btn.setAttribute("aria-label", liked ? "Unlike photo" : "Like photo");
-    const label = btn.querySelector(".like-label");
-    if (label) label.textContent = liked ? "Liked" : "Like";
+    btn.setAttribute(
+      "aria-label",
+      liked ? `Unlike photo (${safeCount} likes)` : `Like photo (${safeCount} likes)`
+    );
+    const countEl = btn.querySelector(".like-count");
+    if (countEl) countEl.textContent = formatLikeCount(safeCount);
     if (animate) {
       btn.classList.remove("is-popping");
       void btn.offsetWidth;
@@ -189,21 +234,75 @@
 
   function syncPhotoLikeUI(file, animate) {
     const liked = Boolean(likedPhotos[file]);
+    const count = Math.max(0, Number(likeCounts[file]) || 0);
     document
       .querySelectorAll(`.photo-like-btn[data-photo-file="${CSS.escape(file)}"]`)
-      .forEach((btn) => applyLikeBtnState(btn, liked, animate));
+      .forEach((btn) => applyLikeBtnState(btn, liked, count, animate));
   }
 
-  function togglePhotoLike(file, originEvent) {
-    if (!file) return;
-    const nextLiked = !likedPhotos[file];
+  function syncAllPhotoLikesUI() {
+    document.querySelectorAll(".photo-like-btn[data-photo-file]").forEach((btn) => {
+      const file = btn.getAttribute("data-photo-file");
+      if (!file) return;
+      applyLikeBtnState(btn, Boolean(likedPhotos[file]), likeCounts[file] || 0, false);
+    });
+  }
+
+  async function refreshSharedLikes() {
+    try {
+      const url = `${PHOTO_LIKES_API}?visitor=${encodeURIComponent(visitorId)}`;
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.counts && typeof data.counts === "object") {
+        const nextCounts = {};
+        Object.keys(data.counts).forEach((k) => {
+          nextCounts[k] = Math.max(0, Number(data.counts[k]) || 0);
+        });
+        // Preserve in-flight optimistic updates until their POST settles
+        pendingLikeOps.forEach((file) => {
+          if (Object.prototype.hasOwnProperty.call(likeCounts, file)) {
+            nextCounts[file] = likeCounts[file];
+          }
+        });
+        likeCounts = nextCounts;
+      }
+      if (data && Array.isArray(data.liked)) {
+        const serverLikedSet = new Set(data.liked);
+        Object.keys(likedPhotos).forEach((k) => {
+          if (!pendingLikeOps.has(k) && !serverLikedSet.has(k)) {
+            delete likedPhotos[k];
+          }
+        });
+        data.liked.forEach((k) => {
+          if (!pendingLikeOps.has(k)) likedPhotos[k] = true;
+        });
+        savePhotoLikes();
+      }
+      syncAllPhotoLikesUI();
+    } catch (_err) {
+      // Silently ignore transient offline / network issues
+    }
+  }
+
+  async function togglePhotoLike(file, originEvent) {
+    if (!file || pendingLikeOps.has(file)) return;
+    pendingLikeOps.add(file);
+
+    const prevLiked = Boolean(likedPhotos[file]);
+    const prevCount = Math.max(0, Number(likeCounts[file]) || 0);
+    const nextLiked = !prevLiked;
+    const optimisticCount = Math.max(0, prevCount + (nextLiked ? 1 : -1));
+
     if (nextLiked) {
       likedPhotos[file] = true;
     } else {
       delete likedPhotos[file];
     }
+    likeCounts[file] = optimisticCount;
     savePhotoLikes();
     syncPhotoLikeUI(file, nextLiked);
+
     if (nextLiked && originEvent) {
       let cx = originEvent.clientX;
       let cy = originEvent.clientY;
@@ -213,6 +312,37 @@
         cy = rect.top + rect.height / 2;
       }
       if (cx || cy) triggerLikeSparkles(cx, cy);
+    }
+
+    try {
+      const res = await fetch(PHOTO_LIKES_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          photoId: file,
+          action: nextLiked ? "like" : "unlike",
+          visitorId,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && typeof data.likes === "number") {
+          likeCounts[file] = Math.max(0, data.likes);
+        }
+        if (data && typeof data.liked === "boolean") {
+          if (data.liked) {
+            likedPhotos[file] = true;
+          } else {
+            delete likedPhotos[file];
+          }
+          savePhotoLikes();
+        }
+        syncPhotoLikeUI(file, false);
+      }
+    } catch (_err) {
+      // Keep optimistic state locally if offline
+    } finally {
+      pendingLikeOps.delete(file);
     }
   }
 
@@ -254,8 +384,8 @@
       '<svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true">' +
       '<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />' +
       "</svg>" +
-      '<span class="like-label">Like</span>';
-    applyLikeBtnState(likeBtn, Boolean(likedPhotos[item.file]), false);
+      '<span class="like-count">0</span>';
+    applyLikeBtnState(likeBtn, Boolean(likedPhotos[item.file]), likeCounts[item.file] || 0, false);
     wrap.appendChild(likeBtn);
 
     fig.appendChild(wrap);
@@ -348,8 +478,22 @@
   if (streamTrack) {
     fetch("./assets/gallery/captions.json", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : []))
-      .then((items) => renderPhotoStream(items))
+      .then((items) => {
+        renderPhotoStream(items);
+        refreshSharedLikes();
+      })
       .catch(() => {});
+
+    // Periodically sync shared global counts while the tab is visible
+    window.setInterval(() => {
+      if (!document.hidden) refreshSharedLikes();
+    }, 15000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshSharedLikes();
+    });
+    window.addEventListener("focus", () => {
+      refreshSharedLikes();
+    });
   }
 
   /* ---- Lightbox (Photo Stream + Paper Figures + Lab Group Photos) ---- */
@@ -380,7 +524,7 @@
     if (lightboxLike) {
       lightboxLike.classList.remove("is-hidden");
       lightboxLike.setAttribute("data-photo-file", item.file);
-      applyLikeBtnState(lightboxLike, Boolean(likedPhotos[item.file]), false);
+      applyLikeBtnState(lightboxLike, Boolean(likedPhotos[item.file]), likeCounts[item.file] || 0, false);
     }
   }
 

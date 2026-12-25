@@ -1241,6 +1241,12 @@ details.citation summary:hover {
   transition: fill 0.2s ease, stroke 0.2s ease, transform 0.22s ease;
 }
 
+.photo-like-btn .like-count {
+  font-variant-numeric: tabular-nums;
+  min-width: 1ch;
+  text-align: center;
+}
+
 .photo-like-btn.is-liked {
   border-color: rgba(251, 113, 133, 0.86);
   background: rgba(225, 29, 72, 0.34);
